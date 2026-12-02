@@ -1,0 +1,722 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kho.Rent | Transport & Rental Service</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --blue: #414d60;
+    --navy: #2d61ab;
+    --light: #f1f6ff;
+    --gray: #59687d;
+}
+
+body {
+    color: var(--navy);
+    background: white;
+}
+
+/* NAVBAR */
+header {
+    padding: 20px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px #0000000b;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--blue);
+}
+
+.logo span {
+    color: var(--navy);
+}
+
+nav {
+    display: flex;
+    gap: 28px;
+}
+
+nav a {
+    color: var(--navy);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: var(--blue);
+}
+
+.menu {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* HERO */
+.hero {
+    min-height: 540px;
+    padding: 90px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+    background: var(--light);
+}
+
+.hero-text {
+    max-width: 550px;
+}
+
+.hero-text small,
+.heading small {
+    color: var(--blue);
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: 49px;
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    color: var(--blue);
+}
+
+.hero p {
+    color: var(--gray);
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 25px;
+    margin-top: 25px;
+    background: var(--blue);
+    color: white;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.btn:hover {
+    background: var(--navy);
+}
+
+.hero img {
+    width: 48%;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+/* SECTION */
+section {
+    padding: 80px 8%;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.heading h2 {
+    font-size: 32px;
+    margin: 12px 0;
+}
+
+.heading p {
+    color: var(--gray);
+    font-size: 14px;
+}
+
+/* LAYANAN */
+.services {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.service-card {
+    padding: 28px 20px;
+    border: 1px solid #e6edf7;
+    border-radius: 9px;
+    transition: .3s;
+}
+
+.service-card:hover {
+    border-color: var(--blue);
+    transform: translateY(-5px);
+}
+
+.service-icon {
+    font-size: 32px;
+    margin-bottom: 18px;
+}
+
+.service-card h3 {
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.service-card p {
+    font-size: 13px;
+    color: var(--gray);
+    line-height: 1.7;
+}
+
+/* ABOUT */
+.about {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    background: var(--light);
+}
+
+.about img {
+    width: 45%;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.about-text h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.about-text p {
+    color: var(--gray);
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+/* ARMADA MPV */
+.armada {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.car {
+    width: 100%;
+    max-width: 380px;
+}
+
+.car:hover {
+    transform: translateY(-5px);
+}
+
+.car img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.car-info {
+    padding: 20px;
+}
+
+.car-info h3 {
+    margin-bottom: 10px;
+}
+
+.car-info p {
+    color: var(--gray);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* CONTACT */
+.contact {
+    background: var(--light);
+}
+
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.contact-info h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.contact-info p {
+    color: var(--gray);
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.info-item {
+    margin-top: 22px;
+}
+
+.info-item strong {
+    color: var(--navy);
+}
+
+.form-box {
+    background: white;
+    padding: 28px;
+    border-radius: 10px;
+}
+
+.form-box h3 {
+    margin-bottom: 20px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 14px;
+    border: 1px solid #dce5f1;
+    border-radius: 5px;
+    outline: none;
+    background: white;
+    color: var(--navy);
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--blue);
+}
+
+textarea {
+    height: 90px;
+    resize: vertical;
+}
+
+.form-box button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 5px;
+    background: var(--blue);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.form-box button:hover {
+    background: var(--navy);
+}
+
+/* FOOTER */
+footer {
+    background: var(--navy);
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+footer p {
+    color: #cbd5e1;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+/* WHATSAPP FLOAT */
+.wa-float {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    background: #20b968;
+    color: white;
+    padding: 15px 19px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    box-shadow: 0 4px 15px #0002;
+    z-index: 99;
+}
+
+/* RESPONSIVE */
+@media(max-width: 850px) {
+    .services {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .armada {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 650px) {
+    nav {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: white;
+        padding: 25px 8%;
+        flex-direction: column;
+    }
+
+    nav.active {
+        display: flex;
+    }
+
+    .menu {
+        display: block;
+    }
+
+    .hero {
+        flex-direction: column;
+        align-items: flex-start;
+        padding-top: 65px;
+    }
+
+    .hero h1 {
+        font-size: 37px;
+    }
+
+    .hero img,
+    .about img {
+        width: 100%;
+    }
+
+    .about {
+        flex-direction: column;
+    }
+
+    .services,
+    .armada,
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 65px 7%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header>
+    <div class="logo">Kho.<span>Rent</span></div>
+
+    <nav id="nav">
+        <a href="#home">Beranda</a>
+        <a href="#layanan">Layanan</a>
+        <a href="#about">Tentang Kami</a>
+        <a href="#armada">Armada</a>
+        <a href="#contact">Kontak</a>
+    </nav>
+
+    <button class="menu" onclick="toggleMenu()">☰</button>
+</header>
+
+<!-- HERO -->
+<div class="hero" id="home">
+
+    <div class="hero-text">
+        <small>TRANSPORT & RENTAL SERVICE</small>
+
+        <h1>Satu Solusi Untuk <span>Setiap Perjalanan</span></h1>
+
+        <p>
+            Melayani jasa antar barang, antar penumpang,
+            serta penyewaan kendaraan dengan atau tanpa driver.
+            Tersedia untuk perjalanan dalam dan luar kota.
+        </p>
+
+        <a href="#contact" class="btn">Pesan Layanan</a>
+    </div>
+
+    <img src="Desain Tanpa Judul.png"
+         alt="Layanan transportasi BlueRent">
+</div>
+
+<!-- LAYANAN -->
+<section id="layanan">
+
+    <div class="heading">
+        <small>OUR SERVICES</small>
+        <h2>Layanan Kami</h2>
+        <p>Berbagai kebutuhan transportasi dalam satu layanan.</p>
+    </div>
+
+    <div class="services">
+
+        <div class="service-card">
+            <div class="service-icon">📦</div>
+            <h3>Antar Barang</h3>
+            <p>
+                Pengiriman barang dan dokumen
+                dalam maupun luar kota.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🚘</div>
+            <h3>Antar Penumpang</h3>
+            <p>
+                Layanan antar jemput penumpang
+                untuk berbagai kebutuhan perjalanan.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🧑‍✈️</div>
+            <h3>Sewa + Driver</h3>
+            <p>
+                Sewa kendaraan lengkap dengan
+                driver untuk perjalanan Anda.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🔑</div>
+            <h3>Sewa Lepas Kunci</h3>
+            <p>
+                Sewa kendaraan tanpa driver
+                sesuai kebutuhan perjalanan.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+
+    <img src="Xenia Transparan.png"
+         alt="Armada BlueRent">
+
+    <div class="about-text">
+        <h2>Tentang Kho.Rent</h2>
+
+        <p>
+            Kho.Rent merupakan penyedia layanan transportasi
+            dan penyewaan kendaraan yang mengutamakan
+            kenyamanan, keamanan, serta kepuasan pelanggan.
+
+            Kami hadir untuk membantu kebutuhan pengiriman
+            barang, perjalanan penumpang, dan penyewaan
+            kendaraan untuk berbagai keperluan, baik
+            dalam kota maupun luar kota.
+        </p>
+
+        <a href="#contact" class="btn">Hubungi Kami</a>
+    </div>
+
+</section>
+
+
+<!-- ARMADA -->
+<section id="armada">
+
+    <div class="heading">
+        <small>OUR FLEET</small>
+        <h2>Armada Kendaraan</h2>
+        <p>
+            Kami menyediakan Daihatsu Xenia untuk
+            berbagai kebutuhan perjalanan Anda.
+        </p>
+    </div>
+
+    <div class="armada">
+
+        <div class="car">
+            <img
+                src="Silver Daihatsu Xenia Sporty Studio Photo.png"
+                alt="Daihatsu Xenia">
+
+            <div class="car-info">
+                <h3>Daihatsu Xenia</h3>
+                <p>MPV • 7 Penumpang • Nyaman untuk Dalam & Luar Kota</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+
+    <div class="heading">
+        <small>CONTACT US</small>
+        <h2>Pemesanan Layanan</h2>
+        <p>Isi formulir untuk melakukan pemesanan.</p>
+    </div>
+
+    <div class="contact-container">
+
+        <div class="contact-info">
+            <h2>Hubungi Kami</h2>
+
+            <p>
+                Butuh jasa transportasi atau kendaraan?
+                Tim kami siap membantu kebutuhan perjalanan Anda.
+            </p>
+
+            <div class="info-item">
+                <strong>Contact Person</strong>
+                <p>Admin Kho.Rent</p>
+            </div>
+
+            <div class="info-item">
+                <strong>WhatsApp</strong>
+                <p>081932327474</p>
+            </div>
+
+            <div class="info-item">
+                <strong>Email</strong>
+                <p>Kho.Rent@email.com</p>
+            </div>
+
+            <div class="info-item">
+                <strong>Alamat</strong>
+                <p>Tangerang, Indonesia</p>
+            </div>
+
+            <div class="info-item">
+                <strong>Area Layanan</strong>
+                <p>Dalam Kota & Luar Kota</p>
+            </div>
+        </div>
+
+        <div class="form-box">
+            <h3>Formulir Pemesanan</h3>
+
+            <form id="bookingForm">
+
+                <input type="text" id="nama"
+                       placeholder="Nama Lengkap" required>
+
+                <input type="tel" id="nomor"
+                       placeholder="Nomor WhatsApp" required>
+
+                <select id="layanan" required>
+                    <option value="">Pilih Jenis Layanan</option>
+                    <option>Antar Barang</option>
+                    <option>Antar Penumpang</option>
+                    <option>Sewa Unit + Driver</option>
+                    <option>Sewa Unit Lepas Kunci</option>
+                </select>
+
+                <select id="wilayah" required>
+                    <option value="">Pilih Wilayah Perjalanan</option>
+                    <option>Dalam Kota</option>
+                    <option>Luar Kota</option>
+                </select>
+
+                <input type="text" id="asal"
+                       placeholder="Lokasi Penjemputan / Asal" required>
+
+                <input type="text" id="tujuan"
+                       placeholder="Lokasi Tujuan" required>
+
+                <input type="date" id="tanggal" required>
+
+                <textarea id="catatan"
+                          placeholder="Catatan tambahan (opsional)"></textarea>
+
+                <button type="submit">
+                    Kirim Pemesanan via WhatsApp
+                </button>
+
+            </form>
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <h2>Kho.Rent</h2>
+    <p>Transport & Rental Service</p>
+    <p>Dalam Kota maupun Luar Kota.</p>
+    <p>© 2026 BlueRent. All Rights Reserved.</p>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a class="wa-float"
+   href="https://wa.me/6281932327474"
+   target="_blank">
+   WhatsApp
+</a>
+
+<script>
+
+// MENU NAVIGASI
+function toggleMenu() {
+    document.getElementById("nav").classList.toggle("active");
+}
+
+// NOMOR WHATSAPP ADMIN
+const nomorAdmin = "6281932327474";
+
+// FORM PEMESANAN
+document.getElementById("bookingForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const nama = document.getElementById("nama").value;
+    const nomor = document.getElementById("nomor").value;
+    const layanan = document.getElementById("layanan").value;
+    const wilayah = document.getElementById("wilayah").value;
+    const asal = document.getElementById("asal").value;
+    const tujuan = document.getElementById("tujuan").value;
+    const tanggal = document.getElementById("tanggal").value;
+    const catatan = document.getElementById("catatan").value;
+
+    const pesan = `
+HALO Kho.Rent, SAYA INGIN MELAKUKAN PEMESANAN.
+
+Nama: ${nama}
+Nomor WhatsApp: ${nomor}
+Jenis Layanan: ${layanan}
+Wilayah: ${wilayah}
+Lokasi Asal: ${asal}
+Lokasi Tujuan: ${tujuan}
+Tanggal: ${tanggal}
+Catatan: ${catatan}
+
+Mohon informasi lebih lanjut.
+Terima kasih.
+`;
+
+    window.open(
+        "https://wa.me/" + 6281932327474 +
+        "?text=" + encodeURIComponent(pesan),
+        "_blank"
+    );
+
+});
+
+</script>
+
+</body>
+</html>
